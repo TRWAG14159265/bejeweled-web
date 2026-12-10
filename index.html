@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bejeweled" />
+  <meta name="theme-color" content="#0b0d1f" />
+  <title>BEJEWELED — 寶石迷陣</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="hud-top">
+      <div class="title-group">
+        <h1>BEJEWELED</h1>
+        <div class="mode-switch" role="tablist" aria-label="遊戲模式">
+          <button id="modeClassic" class="mode-btn active" type="button" data-mode="classic">經典</button>
+          <button id="modeBlitz" class="mode-btn" type="button" data-mode="blitz">60秒競速</button>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="重新開始" title="重新開始">↻</button>
+      </div>
+    </header>
+
+    <!-- Score & Status Strip -->
+    <section class="stats-bar">
+      <div class="stat-pill">
+        <span class="label">SCORE</span>
+        <strong id="scoreVal">0</strong>
+      </div>
+      <div class="stat-pill">
+        <span id="midLabel" class="label">LEVEL</span>
+        <strong id="midVal" class="accent">1</strong>
+      </div>
+      <div class="stat-pill">
+        <span class="label">BEST</span>
+        <strong id="bestVal">0</strong>
+      </div>
+    </section>
+
+    <!-- Progress / Timer Bar -->
+    <section class="progress-wrap" aria-label="進度條">
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <span id="progressText" class="progress-text">0 / 1,500</span>
+    </section>
+
+    <!-- Main 8x8 Gem Board -->
+    <main class="board-stage">
+      <div id="boardFrame" class="board-frame">
+        <canvas id="gameCanvas" width="512" height="512"></canvas>
+        <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+        <!-- Overlay for Start / Level / Game Over -->
+        <div id="overlay" class="overlay visible">
+          <div class="overlay-card">
+            <div class="overlay-gem-row" aria-hidden="true">💎 🔥 ⭐ 🌈</div>
+            <h2 id="overlayTitle">BEJEWELED</h2>
+            <p id="overlayDesc">滑動或點擊相鄰寶石，連成 3 顆以上即可消除！</p>
+
+            <ul class="mini-legend">
+              <li><span>4 連消</span><strong>🔥 烈焰寶石（3×3 爆炸）</strong></li>
+              <li><span>L / T 型消除</span><strong>⭐ 星辰寶石（十字雷射）</strong></li>
+              <li><span>5 連消</span><strong>🌈 超立方體（消除全場同色）</strong></li>
+            </ul>
+
+            <div id="resultBox" class="result-box hidden">
+              <div><span>最終分數</span><strong id="resScore">0</strong></div>
+              <div><span>最高連擊</span><strong id="resCombo">x1</strong></div>
+              <div><span id="resThirdLabel">達成關卡</span><strong id="resThirdVal">1</strong></div>
+            </div>
+
+            <button id="btnPlay" class="primary-btn" type="button">開始遊戲</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="bottom-bar">
+      <button id="btnHint" class="action-btn" type="button">
+        <span>💡 提示</span>
+      </button>
+      <div id="statusTip" class="status-tip">滑動寶石交換位置</div>
+      <button id="btnShuffle" class="action-btn" type="button" title="重新排列盤面">
+        <span>🔀 洗牌</span>
+      </button>
+    </footer>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>

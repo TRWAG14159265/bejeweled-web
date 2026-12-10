@@ -1,0 +1,19 @@
+{
+  "name": "Bejeweled — 寶石迷陣",
+  "short_name": "Bejeweled",
+  "description": "專為 iPhone 觸控與瀏覽器打造的經典寶石三消網頁遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d1f",
+  "theme_color": "#0b0d1f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
